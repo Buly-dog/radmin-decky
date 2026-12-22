@@ -24,7 +24,11 @@ with zipfile.ZipFile(file) as archive:
             assert (archive.getinfo(name).external_attr >> 16) & 0o111, f"Missing executable mode: {name}"
     manifest = json.loads(archive.read(manifests[0]))
     assert manifest["name"] == "Radmin VPN" and manifest["flags"] == ["root"] and manifest["api_version"] == 1
-    assert json.loads(archive.read("Radmin VPN/package.json"))["version"] == version
+    package = json.loads(archive.read("Radmin VPN/package.json"))
+    assert package["version"] == version
+    assert package.get("repository") == "https://github.com/Buly-dog/radmin-decky", (
+        "Missing or incorrect repository URL in packaged package.json"
+    )
     required = ["main.py", "dist/index.js", "dist/index.js.map", "CHECK_REPORT.md",
                 "system/net_helper.py", "system/runner.py", "system/probe.py", "system/sudo",
                 "system/configure.sh", "system/radmin-decky.service", "scripts/install_game.py",

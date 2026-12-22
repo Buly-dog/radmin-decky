@@ -5,7 +5,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 RELEASE = ROOT / "release"
-VERSION = "0.1.9"
+VERSION = "0.1.9.1"
 
 
 def add(archive, file, name):

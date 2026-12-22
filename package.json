@@ -1,9 +1,10 @@
 {
   "name": "radmin-decky",
-  "version": "0.1.9",
+  "version": "0.1.9.1",
   "type": "module",
   "description": "Radmin VPN controls for Steam Deck Gaming Mode",
   "license": "MIT",
+  "repository": "https://github.com/Buly-dog/radmin-decky",
   "scripts": {"build": "rollup -c", "typecheck": "tsc --noEmit"},
   "devDependencies": {
     "@decky/rollup": "1.0.2",
